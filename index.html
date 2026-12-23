@@ -26,7 +26,7 @@
 
   <style>
     /* ============================================================
-       TOKENS  —  ink #12161C · accent #3B9EFF · paper #E7ECF2
+       TOKENS: ink #12161C, accent #3B9EFF, paper #E7ECF2
        ============================================================ */
     :root {
       --ink:      #12161C;   /* page background            */
@@ -115,7 +115,7 @@
     }
     header.scrolled { border-bottom-color: var(--line); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; }
+    .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: 11px; font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; }
     .brand .glyph {
       width: 30px; height: 30px; flex: none;
       border: 1px solid var(--accent-line); border-radius: 7px;
@@ -164,17 +164,33 @@
     .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
 
     /* =========================== HERO =========================== */
-    .hero { padding-top: clamp(64px, 12vw, 130px); padding-bottom: var(--section-y); }
+    .hero { padding-top: clamp(64px, 12vw, 130px); padding-bottom: clamp(8px, 3vw, 32px); }
     .hero h1 { font-size: clamp(34px, 6.4vw, 62px); font-weight: 700; max-width: 18ch; }
     .hero h1 .hl { color: var(--accent); }
     .hero-lead { color: var(--muted); font-size: clamp(16px, 2vw, 19px); max-width: 58ch; margin: 26px 0 0; }
     .hero-lead strong { color: var(--paper); font-weight: 500; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+    .hero-cta .btn { padding-inline: 16px; }
 
-    .hero-grid { display: grid; grid-template-columns: 1.35fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr .8fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
 
-    /* Signature: the stack panel */
+    /* Hero portrait: cropped and zoomed on the face */
+    .hero-photo {
+      margin: 0; justify-self: end; width: 100%; max-width: 360px; aspect-ratio: 4 / 5;
+      overflow: hidden; border: 1px solid var(--accent-line); border-radius: 18px; background: var(--ink-2);
+      box-shadow: 0 30px 70px -34px rgba(0,0,0,.95), 0 0 0 6px var(--accent-wash);
+    }
+    .hero-photo img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.4); transform-origin: 48% 30%;
+      filter: saturate(.92);
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo { order: -1; justify-self: start; max-width: 200px; border-radius: 14px; }
+    }
+
+    /* Stack panel */
     .stack {
       border: 1px solid var(--line); border-radius: 14px;
       background: linear-gradient(180deg, var(--ink-2), color-mix(in srgb, var(--ink-2) 60%, var(--ink)));
@@ -192,37 +208,8 @@
     .stack dt { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; }
     .stack dd { margin: 0 0 15px; font-size: 13.5px; color: var(--paper); line-height: 1.55; }
     .stack dd:last-of-type { margin-bottom: 0; }
-    .stack dd .sep { color: var(--muted-2); }
 
-    .hero-meta {
-      margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line);
-      display: flex; flex-wrap: wrap; gap: 10px 30px; font-family: var(--font-mono); font-size: 13px; color: var(--muted);
-    }
-    .hero-meta b { color: var(--paper); font-weight: 500; }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-    .hero-meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
-
-    /* ========================= RESEARCH ========================= */
     .section { padding-block: var(--section-y); }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
-    .card {
-      border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2);
-      padding: 28px 26px; position: relative; overflow: hidden;
-      transition: border-color .22s ease, transform .22s ease, background .22s ease;
-    }
-    .card::before {
-      content: ""; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(120% 80% at 100% 0%, var(--accent-wash), transparent 55%);
-      opacity: 0; transition: opacity .3s ease;
-    }
-    .card:hover { transform: translateY(-4px); border-color: var(--accent-line); background: var(--ink-3); }
-    .card:hover::before { opacity: 1; }
-    .card .idx { font-family: var(--font-mono); font-size: 12px; color: var(--muted-2); }
-    .card h3 { font-size: 20px; margin: 12px 0 10px; }
-    .card p { color: var(--muted); font-size: 15.5px; margin: 0; line-height: 1.6; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
-    .tags span { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; }
 
     /* ========================== ABOUT ========================== */
     .about-grid { display: grid; grid-template-columns: 1.4fr .9fr; gap: clamp(28px, 6vw, 72px); }
@@ -239,17 +226,7 @@
     .facts li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; border: 1.5px solid var(--accent); transform: rotate(45deg); }
     .facts li span { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 
-    .portrait { margin: 0 0 20px; }
-    .portrait img {
-      display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
-      border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2);
-      box-shadow: 0 24px 60px -34px rgba(0,0,0,.9);
-      filter: saturate(.92);
-    }
-    .portrait figcaption {
-      margin-top: 12px; font-family: var(--font-mono); font-size: 12px;
-      letter-spacing: .04em; color: var(--muted-2);
-    }
+    .facts + .stack { margin-top: 18px; }
 
     /* ======================== EXPERIENCE ======================== */
     .role {
@@ -285,15 +262,51 @@
     /* ======================== PUBLICATIONS ======================= */
     .pub {
       border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2);
-      padding: 24px 26px; transition: border-color .22s ease, background .22s ease;
+      padding: 26px 28px; transition: border-color .22s ease, background .22s ease, transform .22s ease;
     }
-    .pub:hover { border-color: var(--accent-line); background: var(--ink-3); }
-    .pub + .pub { margin-top: 14px; }
-    .pub h3 { font-size: 18px; line-height: 1.35; }
-    .pub .authors { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+    .pub:hover { border-color: var(--accent-line); background: var(--ink-3); transform: translateY(-2px); }
+    .pub + .pub { margin-top: 16px; }
+    .pub-top { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted-2); }
+    .kind {
+      font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted);
+    }
+    .kind.preprint { color: var(--accent); border-color: var(--accent-line); background: var(--accent-wash); }
+    .kind.conference, .kind.journal { color: var(--paper); border-color: var(--muted-2); }
+    .pub h3 { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.3; max-width: 60ch; }
+    .pub .tldr { color: var(--muted); font-size: 15.5px; margin: 12px 0 0; max-width: 76ch; }
+    .pub .authors { color: var(--muted-2); font-size: 14.5px; margin: 12px 0 0; }
     .pub .authors b { color: var(--paper); font-weight: 500; }
-    .pub .venue { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted-2); margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+    .pub .venue { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
     .pub .venue a { color: var(--accent); }
+    .pub .venue a:hover { color: var(--accent-2); }
+
+    a.inline { color: var(--accent); border-bottom: 1px solid var(--accent-line); transition: color .18s ease, border-color .18s ease; }
+    a.inline:hover { color: var(--accent-2); border-color: var(--accent-2); }
+
+    /* =========================== LIFE =========================== */
+    .life { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .life { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .life { grid-template-columns: 1fr; } }
+    .life-card {
+      border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2);
+      padding: 24px 24px 26px; position: relative; overflow: hidden;
+      transition: border-color .22s ease, transform .22s ease, background .22s ease;
+    }
+    .life-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(120% 80% at 100% 0%, var(--accent-wash), transparent 55%);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .life-card:hover { transform: translateY(-4px); border-color: var(--accent-line); background: var(--ink-3); }
+    .life-card:hover::before { opacity: 1; }
+    .life-card img { display: block; width: calc(100% + 48px); margin: -24px -24px 20px; aspect-ratio: 4 / 3; object-fit: cover; }
+    .life-card .ico { font-size: 26px; line-height: 1; display: block; margin-bottom: 16px; }
+    .life-card .lbl { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+    .life-card h3 { font-size: 19px; margin: 8px 0 10px; }
+    .life-card p { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.6; }
+    .stagger.in > *:nth-child(5) { transition-delay: .32s; }
+    .stagger.in > *:nth-child(6) { transition-delay: .40s; }
 
     /* ========================= CONTACT ========================= */
     .contact { text-align: center; }
@@ -333,11 +346,11 @@
         <span>Davide Risi</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
         <a href="#about" class="opt">About</a>
-        <a href="#experience">Experience</a>
+        <a href="#experience" class="opt">Experience</a>
         <a href="#projects" class="opt">Projects</a>
-        <a href="#publications" class="opt">Publications</a>
+        <a href="#life" class="opt">Life</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -349,79 +362,80 @@
     <section class="hero wrap">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow reveal">robotics · real-time control · dexterous manipulation</p>
-          <h1 class="reveal">Control that stays stable when robots <span class="hl">touch the real world.</span></h1>
+          <h1 class="reveal">Making robot hands <span class="hl">as skilled as ours.</span></h1>
           <p class="hero-lead reveal">
-            PhD researcher at <strong>IDSIA USI-SUPSI</strong>, in the <strong>LEON Group</strong>. I work on
-            dexterous manipulation with multi-fingered robotic hands, designing real-time control and
-            learning-based strategies for compliant multi-contact interaction.
+            I'm <strong>Davide Risi</strong>, PhD researcher at <strong>IDSIA USI-SUPSI</strong>, in the
+            <strong>LEON Group</strong>, under the supervision of <strong>Dario Piga</strong> and
+            <strong>Loris Roveda</strong>. I work on dexterous manipulation with multi-fingered robotic hands,
+            combining real-time control and learning.
           </p>
           <div class="hero-cta reveal">
-            <a class="btn btn-primary" href="#research">Research focus <span class="arw">↗</span></a>
+            <a class="btn btn-primary" href="#publications">Publications <span class="arw">↓</span></a>
+            <!-- TODO: replace this author-search URL with the Google Scholar profile URL (3 places) -->
+            <a class="btn" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Davide+Risi" target="_blank" rel="noopener">Google Scholar <span class="arw">↗</span></a>
             <a class="btn" href="https://github.com/my-rice" target="_blank" rel="noopener">GitHub <span class="arw">↗</span></a>
             <a class="btn" href="https://linkedin.com/in/daviderisi2001" target="_blank" rel="noopener">LinkedIn <span class="arw">↗</span></a>
           </div>
         </div>
 
-        <!-- SIGNATURE: the stack panel -->
-        <aside class="stack reveal" aria-label="Technical stack">
-          <div class="cap"><span>stack</span><span class="dot" aria-hidden="true"></span></div>
-          <dl>
-            <dt>Languages</dt>
-            <dd>Python <span class="sep">·</span> C++ <span class="sep">·</span> MATLAB</dd>
-            <dt>Frameworks</dt>
-            <dd>ROS2 <span class="sep">·</span> Gazebo <span class="sep">·</span> MuJoCo <span class="sep">·</span> PyTorch <span class="sep">·</span> MoveIt2 <span class="sep">·</span> Nav2 <span class="sep">·</span> Simulink</dd>
-            <dt>Tools &amp; practice</dt>
-            <dd>Git <span class="sep">·</span> CI/CD <span class="sep">·</span> TDD <span class="sep">·</span> Scrum</dd>
-            <dt>Spoken</dt>
-            <dd>Italian (native) <span class="sep">·</span> English (C1, IELTS 7.0)</dd>
-          </dl>
-        </aside>
-      </div>
-
-      <div class="hero-meta reveal">
-        <span><b>PhD researcher</b> · robotics</span>
-        <span><b>IDSIA USI-SUPSI</b> · LEON Group</span>
-        <span><b>Switzerland</b> 🇨🇭</span>
+        <figure class="hero-photo reveal">
+          <img src="resources/profile-portrait.jpg" width="640" height="800" fetchpriority="high" decoding="async"
+               alt="Portrait of Davide Risi" />
+        </figure>
       </div>
     </section>
 
-    <!-- ========================== RESEARCH ========================== -->
-    <section class="section" id="research">
+    <!-- ======================== PUBLICATIONS ======================== -->
+    <section class="section" id="publications">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">Research</p>
-          <h2>Contact is the hard part.</h2>
-          <p>Manipulation and interaction break down exactly where the robot meets an uncertain environment. My work sits on that boundary: controllers that stay real-time and stable through contact, and learning that makes them general.</p>
+          <h2>Publications</h2>
+          <p>Papers and preprints, newest first. Full list and citations on <a class="inline" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Davide+Risi" target="_blank" rel="noopener">Google Scholar ↗</a></p>
         </div>
 
-        <div class="cards stagger reveal">
-          <article class="card">
-            <span class="idx">01</span>
-            <h3>Dexterous manipulation</h3>
-            <p>Multi-fingered robotic hands performing manipulation tasks that require coordinating many contacts at once, rather than a single grasp point.</p>
-            <div class="tags"><span>multi-fingered hands</span><span>grasping</span><span>manipulation</span></div>
+        <!--
+          To add a publication: copy one <article class="pub"> block, paste it at the TOP of this list,
+          and edit it. Set the badge class to preprint, conference or journal.
+          When a preprint is accepted, change its badge and venue line and add the publisher link.
+        -->
+        <div class="reveal">
+          <article class="pub">
+            <p class="pub-top"><span class="kind preprint">Preprint</span><span>2026</span></p>
+            <h3>Agentic Controller Design from Quantitative and Natural-Language Feedback</h3>
+            <p class="tldr">ACTA, an LLM coding agent that tunes controllers from an operator's plain-language feedback and, when one exists, a numeric cost. Shown on in-hand cube reorientation with a dexterous hand, overtaking in CARLA, and multi-quadrotor crossing.</p>
+            <p class="authors"><b>Davide Risi</b>, Cristian Brugnara, Manas Mejari, Marco Forgione, Loris Roveda, Dario Piga</p>
+            <p class="venue">
+              <span>arXiv:2612.22550</span>
+              <a href="https://arxiv.org/abs/2612.22550" target="_blank" rel="noopener">arXiv ↗</a>
+              <a href="https://github.com/my-rice/acta-agentic-control" target="_blank" rel="noopener">Code ↗</a>
+            </p>
           </article>
 
-          <article class="card">
-            <span class="idx">02</span>
-            <h3>Compliant multi-contact interaction</h3>
-            <p>Compliance control that lets a robot share space and forces with people and objects safely, under contact conditions that are neither known in advance nor static.</p>
-            <div class="tags"><span>compliance control</span><span>HRI</span><span>force control</span></div>
+          <article class="pub">
+            <p class="pub-top"><span class="kind conference">Conference</span><span>2026</span></p>
+            <h3>Keeping the Franka Emika Panda alive: a ROS 2 stack with a reliable position interface</h3>
+            <p class="tldr">An open-source ROS 2 stack that brings the Franka Emika Panda back to ROS 2 and removes the vibrations and protective stops that made its position interface unreliable. Validated on two robots in motion planning, compliance control and haptic teleoperation.</p>
+            <p class="authors">Antonio Langella, <b>Davide Risi</b>, Vincenzo Petrone, Enrico Ferrentino, Pasquale Chiacchio</p>
+            <p class="venue">
+              <span>ICINCO 2026, Angers, France</span>
+              <a href="https://doi.org/10.5220/0015508000004979" target="_blank" rel="noopener">Paper ↗</a>
+              <a href="https://arxiv.org/abs/2608.19740" target="_blank" rel="noopener">arXiv ↗</a>
+              <a href="https://sites.google.com/view/fer-ros2/" target="_blank" rel="noopener">Code &amp; videos ↗</a>
+            </p>
           </article>
 
-          <article class="card">
-            <span class="idx">03</span>
-            <h3>Real-time whole-body control</h3>
-            <p>Modular C++ controllers that meet hard real-time constraints on redundant and floating-base platforms — mobile manipulators, quadrupeds carrying arms, redundant manipulators.</p>
-            <div class="tags"><span>whole-body control</span><span>real-time</span><span>redundancy</span></div>
-          </article>
-
-          <article class="card">
-            <span class="idx">04</span>
-            <h3>Teleoperation under uncertainty</h3>
-            <p>Keeping teleoperated systems stable and usable when the channel is not: high latency and jitter of the kind lunar and space missions impose, and operator interfaces in mixed reality.</p>
-            <div class="tags"><span>teleoperation</span><span>latency</span><span>mixed reality</span><span>space robotics</span></div>
+          <article class="pub">
+            <p class="pub-top"><span class="kind journal">Journal</span><span>2026</span></p>
+            <h3>Simplifying ROS2 Controllers with a Modular Architecture for Robot-Agnostic Reference Generation</h3>
+            <p class="tldr">A ros2_control module that acquires, validates and interpolates references, so each controller only has to implement its control law. Tested on simulated and real UR10 and Franka manipulators.</p>
+            <p class="authors"><b>Davide Risi</b>, Vincenzo Petrone, Antonio Langella, Lorenzo Pagliara, Enrico Ferrentino, Pasquale Chiacchio</p>
+            <p class="venue">
+              <span>IEEE Robotics and Automation Practice</span>
+              <a href="https://ieeexplore.ieee.org/document/11684372" target="_blank" rel="noopener">IEEE Xplore ↗</a>
+              <a href="https://arxiv.org/abs/2601.08514" target="_blank" rel="noopener">arXiv ↗</a>
+              <a href="https://github.com/unisa-acg/reference-generators-demo" target="_blank" rel="noopener">Code ↗</a>
+            </p>
           </article>
         </div>
       </div>
@@ -432,28 +446,36 @@
       <div class="wrap about-grid">
         <div class="about-body reveal">
           <p class="eyebrow">About</p>
-          <p><strong>I am a PhD researcher in robotics at IDSIA USI-SUPSI, in the LEON Group, in Switzerland.</strong> My research is on dexterous manipulation with multi-fingered robotic hands: .</p>
+          <p><strong>I am a PhD researcher in robotics at IDSIA USI-SUPSI, in the LEON Group, in Switzerland, under the supervision of Dario Piga and Loris Roveda.</strong> My research is on dexterous manipulation with multi-fingered robotic hands, combining real-time control with learning-based strategies for compliant multi-contact interaction.</p>
           <p>Before the PhD I spent about a year and a half as a robotics engineer on real hardware. At the <strong>Dynamic Legged Systems Lab</strong> of the Istituto Italiano di Tecnologia I built a modular whole-body controller for a quadruped carrying a redundant manipulator, and a real-time compliance controller for mixed-reality teleoperation. Before that, at the <strong>Automatic Control Group</strong> of the University of Salerno, I designed a ROS2 control framework for teleoperation under the latency and jitter conditions relevant to lunar and space missions, validated on Franka Emika Panda, UR10, and Husky A300 platforms.</p>
           <p>A recurring part of that work was integration: defining the software interfaces between control, perception, and mixed-reality modules across several teams, then designing the experiments that show the whole system actually holds together on hardware. I care about the seam where clean control theory meets a robot that has to work in front of stakeholders.</p>
         </div>
 
         <div class="reveal">
-          <figure class="portrait">
-            <img src="resources/profile-portrait.jpg" width="640" height="800" loading="lazy" decoding="async"
-                 alt="Portrait of Davide Risi" />
-            <figcaption>Davide Risi · IDSIA USI-SUPSI, LEON Group</figcaption>
-          </figure>
           <div class="facts">
             <p class="cap">Education</p>
             <ul>
               <li>MSc Computer Engineering, <em>cum laude</em>
-                <span>University of Salerno · Oct 2024 · GPA 29.58/30</span>
+                <span>University of Salerno, Oct 2024, GPA 29.58/30</span>
               </li>
               <li>BSc Computer Engineering, <em>cum laude</em>
-                <span>University of Salerno · Jul 2022 · GPA 29.51/30</span>
+                <span>University of Salerno, Jul 2022, GPA 29.51/30</span>
               </li>
             </ul>
           </div>
+          <aside class="stack" aria-label="Technical stack">
+            <div class="cap"><span>stack</span><span class="dot" aria-hidden="true"></span></div>
+            <dl>
+              <dt>Languages</dt>
+              <dd>Python, C++, MATLAB</dd>
+              <dt>Frameworks</dt>
+              <dd>ROS2, Gazebo, MuJoCo, PyTorch, MoveIt2, Nav2, Simulink</dd>
+              <dt>Tools &amp; practice</dt>
+              <dd>Git, CI/CD, TDD, Scrum</dd>
+              <dt>Spoken</dt>
+              <dd>Italian (native), English (C1, IELTS 7.0)</dd>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
@@ -471,9 +493,11 @@
             <p class="when"><b>Apr 2026 —</b> present</p>
             <div>
               <h3>PhD Researcher</h3>
-              <p class="org">IDSIA USI-SUPSI · LEON Group</p>
+              <p class="org">IDSIA USI-SUPSI, LEON Group</p>
               <ul>
                 <li>Research on robotic dexterous manipulation with multi-fingered robotic hands</li>
+                <li>Designing state-of-the-art manipulation algorithms on Franka Emika Panda, Unitree G1 humanoid, and ORCA Hand v2</li>
+                <li>Supervised by Dario Piga and Loris Roveda</li>
               </ul>
             </div>
           </article>
@@ -482,7 +506,7 @@
             <p class="when"><b>Nov 2025 —</b> Mar 2026</p>
             <div>
               <h3>Robotics Engineer</h3>
-              <p class="org">Istituto Italiano di Tecnologia · Dynamic Legged Systems Lab</p>
+              <p class="org">Istituto Italiano di Tecnologia, Dynamic Legged Systems Lab</p>
               <ul>
                 <li>Designed and implemented a modular C++ whole-body controller meeting real-time constraints for a quadruped (Unitree B2) equipped with a redundant manipulator (Kinova Gen3)</li>
                 <li>Developed a real-time compliance controller for teleoperation in mixed reality, enabling stable and safe robot-environment interaction under uncertain and dynamic contact conditions</li>
@@ -495,7 +519,7 @@
             <p class="when"><b>Nov 2024 —</b> Nov 2025</p>
             <div>
               <h3>Robotics Engineer</h3>
-              <p class="org">University of Salerno · Automatic Control Group</p>
+              <p class="org">University of Salerno, Automatic Control Group</p>
               <ul>
                 <li>Designed a modular C++ control framework in ROS2 meeting real-time constraints for teleoperation of robots under high-latency/jitter conditions relevant to lunar and space missions</li>
                 <li>Developed a ROS2-based compliance controller for human-robot interaction</li>
@@ -549,33 +573,61 @@
       </div>
     </section>
 
-    <!-- ======================== PUBLICATIONS ======================== -->
-    <section class="section" id="publications">
+    <!-- ============================ LIFE ============================ -->
+    <!--
+      PLACEHOLDER CONTENT: everything in this section was invented as a starting point. Edit or replace it.
+      To use a photo instead of an emoji, replace the <span class="ico"> line with
+      <img src="resources/life-xxx.jpg" alt="..." loading="lazy" />
+    -->
+    <section class="section" id="life">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">Publications</p>
-          <h2>Publications.</h2>
+          <p class="eyebrow">Life</p>
+          <h2>Outside the lab</h2>
+          <p>Robots are the job. This is everything else.</p>
         </div>
 
-        <div class="reveal">
-          <article class="pub">
-            <h3>Simplifying ROS2 Controllers with a Modular Architecture for Robot-Agnostic Reference Generation</h3>
-            <p class="authors"><b>Davide Risi</b>, Vincenzo Petrone, Antonio Langella, Lorenzo Pagliara, Enrico Ferrentino, Pasquale Chiacchio</p>
-            <p class="venue">
-              <span>IEEE Robotics and Automation Practice · 2026</span>
-              <a href="https://ieeexplore.ieee.org/document/11684372" target="_blank" rel="noopener">IEEE Xplore ↗</a>
-              <a href="https://github.com/unisa-acg/reference-generators-demo" target="_blank" rel="noopener">Code ↗</a>
-            </p>
+        <div class="life stagger reveal">
+          <article class="life-card">
+            <span class="ico" aria-hidden="true">⛰️</span>
+            <span class="lbl">Outdoors</span>
+            <h3>From the coast to the lake</h3>
+            <p>Moving from the Amalfi coast to Ticino swapped one view of the water for another.</p>
           </article>
 
-          <article class="pub">
-            <h3>Keeping the Franka Emika Panda alive: a ROS 2 stack with a reliable position interface</h3>
-            <p class="authors">Antonio Langella, <b>Davide Risi</b>, Vincenzo Petrone, Enrico Ferrentino, Pasquale Chiacchio</p>
-            <p class="venue">
-              <span>arXiv:2608.19740 · 2026</span>
-              <a href="https://arxiv.org/abs/2608.19740" target="_blank" rel="noopener">arXiv ↗</a>
-              <a href="https://sites.google.com/view/fer-ros2/" target="_blank" rel="noopener">Code &amp; videos ↗</a>
-            </p>
+          <article class="life-card">
+            <span class="ico" aria-hidden="true">🍕</span>
+            <span class="lbl">Kitchen</span>
+            <h3>Southern Italian, no shortcuts</h3>
+            <p>I grew up near Salerno, so dough gets a slow 48-hour rise and nobody puts pineapple anywhere near it.</p>
+          </article>
+
+          <article class="life-card">
+            <span class="ico" aria-hidden="true">⚽</span>
+            <span class="lbl">Sport</span>
+            <h3>Five-a-side on Thursdays</h3>
+            <p>Weekly football with colleagues from IDSIA. Good for clearing the head after a day of debugging controllers, less good for the knees.</p>
+          </article>
+
+          <article class="life-card">
+            <span class="ico" aria-hidden="true">🏋️</span>
+            <span class="lbl">Gym</span>
+            <h3>Lifting as a reset</h3>
+            <p>The gym is my reset button. Progressive overload is the one optimisation problem where the feedback is always honest.</p>
+          </article>
+
+          <article class="life-card">
+            <span class="ico" aria-hidden="true">🛠️</span>
+            <span class="lbl">Tinkering</span>
+            <h3>Things that move</h3>
+            <p>Small side builds with microcontrollers and 3D-printed parts. Most of them end up on a shelf, a few of them end up in the lab.</p>
+          </article>
+
+          <article class="life-card">
+            <span class="ico" aria-hidden="true">📚</span>
+            <span class="lbl">Reading</span>
+            <h3>Minds, not just machines</h3>
+            <p>I spend my days teaching robots to do stuff, and my evenings reading about how people do it. Psychology, the lives of great scientists, anything that explains why we think and act the way we do.</p>
           </article>
         </div>
       </div>
@@ -589,6 +641,7 @@
         <p>Working on dexterous manipulation? I would be glad to talk.</p>
         <div class="links">
           <a class="btn btn-primary" href="mailto:davide.risi@supsi.ch">davide.risi@supsi.ch <span class="arw">↗</span></a>
+          <a class="btn" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Davide+Risi" target="_blank" rel="noopener">Google Scholar <span class="arw">↗</span></a>
           <a class="btn" href="https://github.com/my-rice" target="_blank" rel="noopener">GitHub <span class="arw">↗</span></a>
           <a class="btn" href="https://linkedin.com/in/daviderisi2001" target="_blank" rel="noopener">LinkedIn <span class="arw">↗</span></a>
         </div>
@@ -598,8 +651,8 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span id="yr"></span> Davide Risi · Switzerland</span>
-      <span>built with care · hosted on GitHub Pages</span>
+      <span>© <span id="yr"></span> Davide Risi, Switzerland</span>
+      <span>Hosted on GitHub Pages</span>
     </div>
   </footer>
 
@@ -631,7 +684,7 @@
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["research", "about", "experience", "projects", "publications", "contact"].forEach((id) => {
+    ["publications", "about", "experience", "projects", "life", "contact"].forEach((id) => {
       const s = document.getElementById(id); if (s) spy.observe(s);
     });
   </script>
